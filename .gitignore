@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+
+# SQLite local DB
+*.db
+*.sqlite3
+
+# Arduino / OS
+*.hex
+*.elf
+.DS_Store
+Thumbs.db

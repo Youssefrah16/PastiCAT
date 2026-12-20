@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PastiCAT | Historial</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* definim els colors principals per poder-los canviar facilment */
+        :root {
+            --primary: #3b82f6;
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --ok-bg: #dcfce7; --ok-text: #166534;
+            --err-bg: #fee2e2; --err-text: #991b1b;
+            --warn-bg: #fef3c7; --warn-text: #92400e;
+        }
+
+        /* donem format al fons de la pagina i centrem el contingut */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* limitem l'amplada maxima perque no es vegi gegant als ordinadors */
+        .dashboard-container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* disseny de la caixa de dalt de tot amb el titol */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 20px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* disseny del cartellet verd que diu connectat en temps real */
+        .live-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #059669;
+            background: #d1fae5;
+            padding: 8px 16px;
+            border-radius: 30px;
+        }
+
+        /* rodoneta verda que parpelleja */
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #10b981;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* l'animacio css per fer l'efecte de batec de la rodoneta */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* capsa blanca on va la taula de dades */
+        .table-wrapper {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            padding: 18px 25px;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 16px 25px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #f8fafc; transition: 0.2s ease; }
+
+        /* separem visualment la data de l'hora perque quedi mes polit */
+        .time-text { font-weight: 600; color: var(--text-main); display: block; }
+        .date-text { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* disseny base de les etiquetes de colors */
+        .badge {
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* pintem verd, vermell o groc segons l'error */
+        .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+        .badge.error { background: var(--err-bg); color: var(--err-text); }
+        .badge.warn { background: var(--warn-bg); color: var(--warn-text); }
+
+        /* aixo ho canvia tot si s'obre des d'una pantalla petita de mobil */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            table, thead, tbody, th, td, tr {
+                display: block; 
+            }
+            
+            /* amaguem els titols de dalt de tot de la taula */
+            thead tr {
+                display: none; 
+            }
+            
+            .table-wrapper {
+                background: transparent;
+                box-shadow: none;
+            }
+            
+            /* convertim cada linia en una capsa separada */
+            tr {
+                background: var(--card-bg);
+                margin-bottom: 15px;
+                border-radius: 12px;
+                padding: 15px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            }
+            
+            td {
+                border: none;
+                padding: 10px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            /* afegim el nom de la columna a l'esquerra perque s'entengui */
+            td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--text-muted);
+                font-size: 0.85rem;
+                text-transform: uppercase;
+            }
+
+            /* posem data i hora visibles de costat en pantalles petites */
+            .time-text { display: inline; margin-left: 10px; }
+            .date-text { display: inline; margin-left: 6px; font-size: 0.78rem; } 
+        }
+    </style>
+    
+    <script>
+        setInterval(function(){ location.reload(); }, 5000);
+    </script>
+</head>
+<body>
+
+<div class="dashboard-container">
+    
+    <div class="header">
+        <h1>PastiCAT · Historial</h1>
+        <div class="live-badge">
+            <div class="dot"></div> Auto-refresh 5s
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Data i Hora</th>
+                    <th>Estat de la Dosi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if historial %}
+                    {% for fila in historial %}
+                        
+                        {% set event_lower = (fila[2] or '')|lower %}
+                        {% set classe = '' %}
+                        {% set icona = '' %}
+                        
+                        {% if 'correcta' in event_lower %}
+                            {% set classe = 'ok' %} {% set icona = '✅' %}
+                        {% elif 'oblit' in event_lower or 'error' in event_lower or 'mecànic' in event_lower %}
+                            {% set classe = 'error' %} {% set icona = '🚨' %}
+                        {% elif 'recuperada' in event_lower or 'ignorat' in event_lower %}
+                            {% set classe = 'warn' %} {% set icona = '⚠️' %}
+                        {% else %}
+                            {% set classe = 'warn' %} {% set icona = 'ℹ️' %}
+                        {% endif %}
+                        {% set ts_parts = (fila[1] or '').split(' ') %}
+                        
+                        <tr>
+                            <td data-label="Horari">
+                                <span class="time-text">{{ ts_parts[1] if ts_parts|length > 1 else fila[1] }}</span>
+                                <span class="date-text">{{ ts_parts[0] if ts_parts|length > 1 else '' }}</span>
+                            </td>
+                            
+                            <td data-label="Registre">
+                                <span class="badge {{ classe }}">
+                                    {{ icona }} {{ fila[2] }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="2" style="text-align: center; padding: 40px; color: #94a3b8;">
+                            El pastiller encara no té registres a la base de dades.
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

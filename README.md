@@ -2,7 +2,7 @@
 
 **English** · [Español](README.es.md) · [Català](README.ca.md)
 
-**PastiCAT** is a functional IoT medication dispenser built by a 3-student team as our **CFGM SMX Final Project** (*Institut Pla de l'Estany*, Banyoles, Girona — 2025/2026).
+**PastiCAT** is a functional IoT medication dispenser built by a 3-student team as our **CFGM SMR Final Project** (*Institut Pla de l'Estany*, Banyoles, Girona — 2025/2026).
 
 It combines real-time hardware control (**Arduino UNO — C++**), a local edge server (**Raspberry Pi 3B + Python 3 + SQLite + Flask**), a bidirectional **Telegram Bot**, and a **3D-printed 21-slot carousel** validated with nursing care (*CAI*) faculty.
 
@@ -78,7 +78,7 @@ flowchart LR
 ```text
 PastiCAT/
 ├── firmware/
-│   ├── pasticat_normal/pasticat_normal.ino   # Original SMX C++ firmware (8h · 10 min alarm)
+│   ├── pasticat_normal/pasticat_normal.ino   # Original SMR C++ firmware (8h · 10 min alarm)
 │   ├── pasticat_demo/pasticat_demo.ino       # Demo C++ firmware (15s · 30s alarm)
 │   └── prototypes/                           # Historical evolution (v1 motor test, v3 LCD/LEDs)
 ├── raspberry/
@@ -120,7 +120,7 @@ python3 raspberry/servidor_web.py      # Web dashboard at http://<PI_IP>:5000
 
 ---
 
-## Post-SMX Code Review & Fixes
+## Post-SMR Code Review & Fixes
 
 Original Arduino C++ firmware is kept **verbatim** as delivered in May 2026 (known issues are transparently listed in [`docs/architecture.md`](./docs/architecture.md#5-known-limitations-honest-audit)). On the Raspberry Pi side, I applied a focused hardening pass:
 
@@ -141,8 +141,8 @@ Original Arduino C++ firmware is kept **verbatim** as delivered in May 2026 (kno
 
 ## Team Role & License
 
-Built in a 3-student team at *Institut Pla de l'Estany* (CFGM SMX, 2025/2026):
-- **Youssef Rahmouni** — Product Owner / Coordinator: system architecture, electronics & wiring, Arduino C++ firmware, Raspberry Pi Linux setup, Python/SQLite/Telegram daemon, and Flask dashboard.
+Built in a 3-student team at *Institut Pla de l'Estany* (CFGM SMR, 2025/2026):
+- **Youssef Rahmouni** — Technical lead (team of 3): system architecture, electronics & wiring, Arduino C++ firmware, Raspberry Pi Linux setup, Python/SQLite/Telegram daemon, and Flask dashboard.
 - **2 Teammates** — Scrum/Kanban coordination, Fusion 360 3D modeling, documentation, prototyping, and physical assembly. *(During final crunch weeks, everyone helped across hardware, woodwork, and integration. Teammates' personal names are omitted for privacy.)*
 
 Licensed under **MIT** — see [`LICENSE`](./LICENSE).

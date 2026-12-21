@@ -142,7 +142,7 @@ El firmware Arduino C++ es conserva **tal com es va lliurar el maig del 2026** (
 ## Rol a l'Equip i Llicència
 
 Desenvolupat per un equip de 3 estudiants a l'*Institut Pla de l'Estany* (CFGM SMX, 2025/2026):
-- **Youssef Rahmouni** — Product Owner / Coordinador: arquitectura, electrònica i cablejat, firmware Arduino C++, configuració Linux a la Raspberry Pi, dimoni Python/SQLite/Telegram i dashboard Flask.
+- **Youssef Rahmouni** — Desenvolupament tècnic (equip de 3): arquitectura, electrònica i cablejat, firmware Arduino C++, configuració Linux a la Raspberry Pi, dimoni Python/SQLite/Telegram i dashboard Flask.
 - **2 companys** — Coordinació Scrum/Kanban, modelatge 3D al Fusion 360, documentació, prototipatge i assemblatge físic. *(Durant les setmanes finals de lliurament, tots vam col·laborar en hardware, fusta i integració. Els noms personals dels companys s'ometen per privadesa.)*
 
 Llicència **MIT** — consulta [`LICENSE`](./LICENSE).

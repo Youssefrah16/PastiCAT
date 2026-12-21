@@ -2,7 +2,7 @@
 
 [English](README.md) · **Español** · [Català](README.ca.md)
 
-**PastiCAT** es un dispensador IoT funcional de medicación desarrollado por un equipo de 3 estudiantes como **Proyecto Final de CFGM SMX** (*Institut Pla de l'Estany*, Banyoles, Girona — 2025/2026).
+**PastiCAT** es un dispensador IoT funcional de medicación desarrollado por un equipo de 3 estudiantes como **Proyecto Final de CFGM SMR** (*Institut Pla de l'Estany*, Banyoles, Girona — 2025/2026).
 
 Combina control hardware en tiempo real (**Arduino UNO — C++**), servidor local (**Raspberry Pi 3B + Python 3 + SQLite + Flask**), **Bot de Telegram bidireccional** y una **ruleta impresa en 3D de 21 compartimentos** validada con profesorado de cuidados auxiliares de enfermería (*CAI*).
 
@@ -78,7 +78,7 @@ flowchart LR
 ```text
 PastiCAT/
 ├── firmware/
-│   ├── pasticat_normal/pasticat_normal.ino   # Firmware SMX original en C++ (8h · alarma 10 min)
+│   ├── pasticat_normal/pasticat_normal.ino   # Firmware SMR original en C++ (8h · alarma 10 min)
 │   ├── pasticat_demo/pasticat_demo.ino       # Firmware demo en C++ (15s · alarma 30s)
 │   └── prototypes/                           # Evolución histórica (v1 motor, v3 LCD/LEDs)
 ├── raspberry/
@@ -120,7 +120,7 @@ python3 raspberry/servidor_web.py      # Dashboard en http://<IP_PI>:5000
 
 ---
 
-## Revisión y Correcciones Post-SMX
+## Revisión y Correcciones Post-SMR
 
 El firmware Arduino C++ se conserva **tal cual se entregó en mayo de 2026** (sus bugs conocidos están documentados con transparencia en [`docs/architecture.md`](./docs/architecture.md#5-known-limitations-honest-audit)). En la parte de Raspberry Pi apliqué un pase focalizado de mejora:
 
@@ -141,8 +141,8 @@ El firmware Arduino C++ se conserva **tal cual se entregó en mayo de 2026** (su
 
 ## Rol en el Equipo y Licencia
 
-Desarrollado por un equipo de 3 estudiantes en *Institut Pla de l'Estany* (CFGM SMX, 2025/2026):
-- **Youssef Rahmouni** — Product Owner / Coordinador: arquitectura, electrónica y cableado, firmware Arduino C++, configuración Linux en Raspberry Pi, demonio Python/SQLite/Telegram y dashboard Flask.
+Desarrollado por un equipo de 3 estudiantes en *Institut Pla de l'Estany* (CFGM SMR, 2025/2026):
+- **Youssef Rahmouni** — Desarrollo técnico (equipo de 3): arquitectura, electrónica y cableado, firmware Arduino C++, configuración Linux en Raspberry Pi, demonio Python/SQLite/Telegram y dashboard Flask.
 - **2 compañeros** — Coordinación Scrum/Kanban, modelado 3D en Fusion 360, documentación, prototipado y ensamblaje físico. *(En las semanas finales de entrega, todos colaboramos en hardware, madera e integración. Los nombres personales de los compañeros se omiten por privacidad.)*
 
 Licencia **MIT** — consulta [`LICENSE`](./LICENSE).
